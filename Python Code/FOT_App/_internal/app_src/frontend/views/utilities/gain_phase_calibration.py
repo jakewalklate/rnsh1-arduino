@@ -287,7 +287,7 @@ def gain_phase_calibration_tab():
             pill(f"Device on {port}", "pass") if port else pill("No device found", "fail"),
             pill(f"All {len(entries)} frequencies calibrated", "pass") if not missing
             else pill(
-                "Not calibrated: " + ", ".join(f"{hz:g} Hz" for hz in missing), "fail"
+                "Not calibrated: " + ", ".join(f"{hz:g} Hz" for hz in missing), "warn"
             ),
         ),
     )

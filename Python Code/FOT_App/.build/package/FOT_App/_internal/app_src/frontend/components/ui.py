@@ -17,6 +17,8 @@ PASS = "#1e8e5a"
 PASS_SOFT = "#e6f5ee"
 FAIL = "#c2410c"
 FAIL_SOFT = "#fdf0e9"
+WARN = "#e07625"
+WARN_SOFT = "#fef3c7"
 DANGER = "#c62828"
 DANGER_DARK = "#a51f1f"
 MUTED = "#6b7280"
@@ -73,6 +75,7 @@ header[data-testid="stHeader"] {{ background: transparent; pointer-events: none;
 .ui-pill.pass {{ background: {PASS_SOFT}; color: {PASS}; }}
 .ui-pill.fail {{ background: {FAIL_SOFT}; color: {FAIL}; }}
 .ui-pill.info {{ background: {ACCENT_SOFT}; color: {ACCENT}; }}
+.ui-pill.warn {{ background: {WARN_SOFT}; color: {WARN}; }}
 .ui-pill.neutral {{ background: #eef0f3; color: {MUTED}; }}
 .ui-hero .ui-pill {{ background: rgba(255, 255, 255, 0.95); }}
 .ui-tiles {{

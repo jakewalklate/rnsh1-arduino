@@ -20,11 +20,27 @@
 
 #define SENSOR_ADC_MAX  4095.0f   /* 12-bit ADC (Arduino R4 used 14-bit: 16383) */
 
-/* The 10%..90% transfer function is a fraction of the SENSOR's supply, the
- * ADC measures a fraction of VDDA (3.3 V). If the sensors run from 3.3 V
- * leave this at 1.0. If they run from 5 V through a divider with ratio
- * k = Rbottom/(Rtop+Rbottom), set this to 3.3 / (5.0 * k). */
-#define SENSOR_ADC_TO_SUPPLY_RATIO  1.0f
+/* Sensor wiring: Honeywell HSC ...AA5 (5 V parts) powered from the Nucleo 5V
+ * pin, each output scaled into the 3.3 V ADC by a divider (12k top, 22k to GND).
+ *
+ * The 10%..90% transfer function is a fraction of the SENSOR's supply, while the
+ * ADC measures a fraction of VDDA, so counts are converted with
+ *   fraction_of_sensor_supply = counts/4095 * VDDA / (VSUPPLY * k)
+ * For 3.3 V-powered sensors with no divider, set VSUPPLY = VDDA and the
+ * resistors to 0 / 1 (k = 1) and the ratio becomes 1.0. */
+/* Measured on this board (2026-11-26): the ST-LINK reads VDD = 3.22 V, and with
+ * both sensors open to air (true 0 cmH2O) the zeros put the 5V rail at 5.07 V.
+ * Both sensors gave the same 1.9 % error with nominal 5.0 / 3.3, i.e. a shared
+ * supply/reference ratio, not sensor offset. Re-measure if the board or the USB
+ * supply changes (or measure them live: VREFINT + a 5V divider on A3). */
+#define SENSOR_SUPPLY_V        5.07f     /* sensor supply (Nucleo 5V rail)      */
+#define SENSOR_ADC_VDDA_V      3.22f     /* ADC reference (Nucleo VDD/VDDA)     */
+#define SENSOR_DIV_TOP_OHM     12000.0f  /* sensor output -> ADC pin            */
+#define SENSOR_DIV_BOTTOM_OHM  22000.0f  /* ADC pin -> GND                      */
+#define SENSOR_DIVIDER_K \
+  (SENSOR_DIV_BOTTOM_OHM / (SENSOR_DIV_TOP_OHM + SENSOR_DIV_BOTTOM_OHM))
+#define SENSOR_ADC_TO_SUPPLY_RATIO \
+  (SENSOR_ADC_VDDA_V / (SENSOR_SUPPLY_V * SENSOR_DIVIDER_K))   /* = 0.982 */
 
 typedef struct
 {
