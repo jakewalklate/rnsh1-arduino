@@ -2483,3 +2483,13 @@ backend.device.serial_device.ArduinoSerialError: Arduino serial read failed on /
 2026-11-30 10:35:12  App server ready; opening the window.
   Stopping...
 2026-11-30 10:36:04  App closed.
+2026-12-01 10:12:38  Starting the app server on http://127.0.0.1:8501
+2026-12-01 10:12:40.251 Uvicorn server started on 127.0.0.1:8501
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8501
+
+2026-12-01 10:12:40  App server ready; opening the window.
+  Stopping...
+2026-12-01 10:12:56  App closed.

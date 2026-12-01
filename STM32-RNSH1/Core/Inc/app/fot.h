@@ -4,7 +4,7 @@
 #include "main.h"
 
 /* Serial protocol for the FOT web app, ported from
- * Python Code/.../firmware/arduino_connection/arduino_connection.ino.
+ * Python Code/.../firmware/arduino_connection.ino.
  *
  * The speaker wave itself lives in app/wave.c. This module reads the sensors,
  * streams them, and passes the app's settings on to the wave:
